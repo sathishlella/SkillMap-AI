@@ -1,0 +1,32 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: S
+        - generic [ref=e8]: SkillMap AI
+      - generic [ref=e9]: Day 11 / 100
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - heading "Learn anything in 30 days." [level=1] [ref=e12]
+      - paragraph [ref=e13]: Tell us what skill you want to learn. Our 4-agent swarm builds a personalized day-by-day roadmap with free resources, milestones, and progress tracking.
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - textbox "e.g. Python, Guitar, Spanish, Machine Learning..." [ref=e16]
+          - button "Generate Roadmap" [ref=e17] [cursor=pointer]
+        - generic [ref=e18]:
+          - generic [ref=e19]:
+            - generic [ref=e20]: Current Level
+            - combobox [ref=e21] [cursor=pointer]:
+              - option "Beginner (starting fresh)" [selected]
+              - option "Intermediate (some experience)"
+              - option "Advanced (deepening expertise)"
+          - generic [ref=e22]:
+            - generic [ref=e23]: Daily Time
+            - combobox [ref=e24] [cursor=pointer]:
+              - option "30 minutes / day"
+              - option "1 hour / day" [selected]
+              - option "1.5 hours / day"
+              - option "2 hours / day"
+              - option "3+ hours / day"
+  - contentinfo [ref=e25]:
+    - generic [ref=e26]: SkillMap AI — Day 11 of 100 Days, 100 AI Agents by Sathish Lella

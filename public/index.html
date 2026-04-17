@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillMap AI — 30-Day Learning Roadmap Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:#fff;color:#000;line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:#000;text-decoration:underline;text-underline-offset:2px;}
+
+/* Layout */
+.container{max-width:920px;margin:0 auto;padding:0 24px;}
+header{border-bottom:1px solid #e5e5e5;padding:20px 0;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{width:32px;height:32px;background:#000;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;}
+.brand-name{font-weight:700;font-size:18px;letter-spacing:-0.02em;}
+.brand-tag{font-size:12px;color:#888;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;}
+
+/* Hero */
+.hero{padding:60px 0 48px;text-align:center;}
+.hero h1{font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;}
+.hero p{font-size:18px;color:#666;max-width:560px;margin:0 auto 40px;}
+
+/* Input form */
+.input-section{max-width:600px;margin:0 auto;}
+.input-group{display:flex;gap:12px;margin-bottom:16px;}
+.input-group input{flex:1;padding:14px 18px;border:1px solid #e5e5e5;border-radius:8px;font-size:16px;font-family:inherit;outline:none;transition:border-color 150ms;}
+.input-group input:focus{border-color:#000;}
+.input-group button{padding:14px 28px;background:#000;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:opacity 150ms;}
+.input-group button:hover{opacity:0.85;}
+.input-group button:disabled{opacity:0.4;cursor:not-allowed;}
+
+.options-row{display:flex;gap:12px;margin-bottom:24px;}
+.option-select{flex:1;}
+.option-select label{display:block;font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
+.option-select select{width:100%;padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;outline:none;cursor:pointer;}
+.option-select select:focus{border-color:#000;}
+
+/* Loading */
+.loading{display:none;text-align:center;padding:80px 0;}
+.loading.active{display:block;}
+.spinner{width:40px;height:40px;border:3px solid #e5e5e5;border-top-color:#000;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 20px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-text{font-size:14px;color:#888;}
+.loading-step{font-size:13px;color:#aaa;margin-top:8px;}
+
+/* Results */
+.results{display:none;padding:48px 0;}
+.results.active{display:block;}
+
+/* Meta bar */
+.meta-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;margin-bottom:32px;}
+.meta-cell{background:#fff;padding:20px;text-align:center;}
+.meta-value{font-size:28px;font-weight:800;letter-spacing:-0.02em;}
+.meta-label{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;}
+
+/* Validation badge */
+.validation-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #e5e5e5;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:32px;}
+.validation-dot{width:8px;height:8px;border-radius:50%;}
+.validation-dot.A,.validation-dot.B{background:#22c55e;}
+.validation-dot.C{background:#f59e0b;}
+.validation-dot.D{background:#ef4444;}
+
+/* Week sections */
+.week-section{margin-bottom:40px;}
+.week-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e5e5e5;}
+.week-number{font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.06em;min-width:60px;}
+.week-theme{font-size:20px;font-weight:700;letter-spacing:-0.02em;}
+
+/* Day cards */
+.day-card{border:1px solid #e5e5e5;border-radius:8px;padding:20px;margin-bottom:12px;transition:border-color 150ms;}
+.day-card:hover{border-color:#000;}
+.day-card.milestone{border-left:3px solid #000;}
+.day-card.rest{background:#fafafa;}
+.day-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.day-label{font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.06em;}
+.day-title{font-size:16px;font-weight:700;letter-spacing:-0.01em;}
+.day-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;background:#f5f5f5;color:#666;}
+.day-badge.milestone-badge{background:#000;color:#fff;}
+
+.task-list{list-style:none;margin-bottom:12px;}
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:14px;color:#333;}
+.task-dot{width:6px;height:6px;border-radius:50%;background:#ccc;margin-top:7px;flex-shrink:0;}
+.task-dot.study{background:#3b82f6;}
+.task-dot.practice{background:#22c55e;}
+.task-dot.project{background:#8b5cf6;}
+.task-dot.review{background:#f59e0b;}
+.task-duration{font-size:12px;color:#888;font-weight:500;margin-left:auto;white-space:nowrap;padding-left:12px;}
+
+.day-resource{font-size:13px;color:#888;margin-top:8px;}
+.day-tip{font-size:13px;color:#666;font-style:italic;margin-top:6px;padding:8px 12px;background:#fafafa;border-radius:6px;}
+
+/* Final project */
+.final-section{border:2px solid #000;border-radius:8px;padding:28px;margin-bottom:32px;}
+.final-section h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.final-section p{font-size:15px;color:#444;}
+
+/* Next steps */
+.next-steps{margin-bottom:48px;}
+.next-steps h3{font-size:18px;font-weight:700;margin-bottom:12px;}
+.next-steps ul{list-style:none;}
+.next-steps li{padding:8px 0;font-size:15px;color:#444;display:flex;align-items:center;gap:10px;}
+.next-steps li::before{content:'';width:6px;height:6px;border-radius:50%;background:#000;flex-shrink:0;}
+
+/* Footer */
+.footer{border-top:1px solid #e5e5e5;padding:24px 0;text-align:center;font-size:13px;color:#888;}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-top:12px;}
+.footer-links a{color:#888;text-decoration:none;font-weight:500;}
+.footer-links a:hover{color:#000;text-decoration:underline;}
+
+/* Mobile */
+@media(max-width:640px){
+  .hero h1{font-size:32px;}
+  .hero p{font-size:16px;}
+  .input-group{flex-direction:column;}
+  .options-row{flex-direction:column;}
+  .meta-bar{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">SkillMap AI</div>
+        </div>
+      </div>
+      <div class="brand-tag">Day 11 / 100</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="heroSection">
+    <h1>Learn anything in 30 days.</h1>
+    <p>Tell us what skill you want to learn. Our 4-agent swarm builds a personalized day-by-day roadmap with free resources, milestones, and progress tracking.</p>
+
+    <div class="input-section">
+      <div class="input-group">
+        <input type="text" id="skillInput" placeholder="e.g. Python, Guitar, Spanish, Machine Learning..." autocomplete="off" />
+        <button id="generateBtn" onclick="generate()">Generate Roadmap</button>
+      </div>
+      <div class="options-row">
+        <div class="option-select">
+          <label>Current Level</label>
+          <select id="levelSelect">
+            <option value="beginner">Beginner (starting fresh)</option>
+            <option value="intermediate">Intermediate (some experience)</option>
+            <option value="advanced">Advanced (deepening expertise)</option>
+          </select>
+        </div>
+        <div class="option-select">
+          <label>Daily Time</label>
+          <select id="hoursSelect">
+            <option value="0.5">30 minutes / day</option>
+            <option value="1" selected>1 hour / day</option>
+            <option value="1.5">1.5 hours / day</option>
+            <option value="2">2 hours / day</option>
+            <option value="3">3+ hours / day</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="loading" id="loadingSection">
+    <div class="spinner"></div>
+    <div class="loading-text">Building your personalized 30-day roadmap...</div>
+    <div class="loading-step" id="loadingStep">Scout is gathering learning resources</div>
+  </section>
+
+  <section class="results" id="resultsSection"></section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>SkillMap AI — Day 11 of 100 Days, 100 AI Agents by Sathish Lella</div>
+    <div class="footer-links">
+      <a href="https://github.com/sathishlella" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sathishlella/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Animate loading steps
+const STEPS = [
+  'Scout is gathering learning resources...',
+  'Scout found curated courses, videos, and communities...',
+  'Analyst is structuring your 30-day plan...',
+  'Analyst computed weekly topics and daily time blocks...',
+  'Executor is generating personalized daily tasks...',
+  'Supervisor is validating quality and coverage...',
+];
+let stepIdx = 0, stepTimer = null;
+function startLoadingSteps() {
+  stepIdx = 0;
+  $('loadingStep').textContent = STEPS[0];
+  stepTimer = setInterval(() => {
+    stepIdx++;
+    if (stepIdx < STEPS.length) $('loadingStep').textContent = STEPS[stepIdx];
+  }, 2500);
+}
+function stopLoadingSteps() { if (stepTimer) clearInterval(stepTimer); }
+
+async function generate() {
+  const skill = $('skillInput').value.trim();
+  if (!skill) { $('skillInput').focus(); return; }
+
+  const level = $('levelSelect').value;
+  const dailyHours = $('hoursSelect').value;
+
+  // UI state
+  $('heroSection').style.display = 'none';
+  $('loadingSection').classList.add('active');
+  $('resultsSection').classList.remove('active');
+  $('generateBtn').disabled = true;
+  startLoadingSteps();
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ skill, level, dailyHours }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to generate');
+    renderResults(data);
+  } catch (err) {
+    alert('Error: ' + err.message);
+    $('heroSection').style.display = 'block';
+  } finally {
+    $('loadingSection').classList.remove('active');
+    $('generateBtn').disabled = false;
+    stopLoadingSteps();
+  }
+}
+
+function esc(s) { return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderResults(data) {
+  const r = $('resultsSection');
+  const m = data.metadata || {};
+  const v = data.validation || {};
+  const weeks = data.weeks || [];
+  const timing = data.timing || {};
+  const totalSec = Math.round((timing.totalMs || 0) / 1000 * 10) / 10;
+
+  let html = '';
+
+  // Title
+  html += `<h2 style="font-size:28px;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;">${esc(data.title || '30-Day Roadmap')}</h2>`;
+  if (data.tagline) html += `<p style="font-size:16px;color:#666;margin-bottom:24px;">${esc(data.tagline)}</p>`;
+
+  // Validation badge
+  const grade = v.overallGrade || 'B';
+  html += `<div class="validation-badge"><div class="validation-dot ${grade}"></div>Quality: ${grade} (${v.overallScore || 75}/100) &middot; Generated in ${totalSec}s</div>`;
+
+  // Meta bar
+  html += `<div class="meta-bar">
+    <div class="meta-cell"><div class="meta-value">${m.dailyHours || 1}h</div><div class="meta-label">Per Day</div></div>
+    <div class="meta-cell"><div class="meta-value">${m.weeklyBudget?.weeklyHours || 7}</div><div class="meta-label">Hours / Week</div></div>
+    <div class="meta-cell"><div class="meta-value">${m.difficultyProfile?.label || 'Moderate'}</div><div class="meta-label">Difficulty</div></div>
+    <div class="meta-cell"><div class="meta-value">${m.feasibility?.grade || 'B'}</div><div class="meta-label">Feasibility</div></div>
+  </div>`;
+
+  // Prerequisites
+  if (m.prerequisites && m.prerequisites.length > 0) {
+    html += `<div style="margin-bottom:32px;padding:16px 20px;background:#fafafa;border-radius:8px;"><span style="font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:#888;">Prerequisites:</span> <span style="font-size:14px;color:#444;">${m.prerequisites.map(p=>esc(p)).join(' &middot; ')}</span></div>`;
+  }
+
+  // Weeks
+  for (const week of weeks) {
+    html += `<div class="week-section">`;
+    html += `<div class="week-header"><span class="week-number">Week ${week.week}</span><span class="week-theme">${esc(week.theme || '')}</span></div>`;
+
+    for (const day of (week.days || [])) {
+      const isMilestone = m.milestones?.some(ms => ms.day === day.day);
+      const isRest = day.title?.toLowerCase().includes('rest') || day.title?.toLowerCase().includes('review') || day.day % 7 === 0;
+      html += `<div class="day-card${isMilestone ? ' milestone' : ''}${isRest ? ' rest' : ''}">`;
+      html += `<div class="day-top"><div><span class="day-label">Day ${day.day}</span><div class="day-title">${esc(day.title || '')}</div></div>`;
+      if (isMilestone) html += `<span class="day-badge milestone-badge">Milestone</span>`;
+      else if (isRest) html += `<span class="day-badge">Rest & Review</span>`;
+      html += `</div>`;
+
+      if (day.tasks && day.tasks.length > 0) {
+        html += `<ul class="task-list">`;
+        for (const t of day.tasks) {
+          const type = (t.type || 'study').toLowerCase();
+          html += `<li class="task-item"><span class="task-dot ${type}"></span><span>${esc(t.task)}</span><span class="task-duration">${esc(t.duration || '')}</span></li>`;
+        }
+        html += `</ul>`;
+      }
+
+      if (day.resource) html += `<div class="day-resource">Resource: ${esc(day.resource)}</div>`;
+      if (day.tip) html += `<div class="day-tip">${esc(day.tip)}</div>`;
+      html += `</div>`;
+    }
+    html += `</div>`;
+  }
+
+  // Final project
+  if (data.finalProject) {
+    html += `<div class="final-section"><h3>Day 30: Final Project</h3><p>${esc(data.finalProject)}</p></div>`;
+  }
+
+  // Next steps
+  if (data.nextSteps && data.nextSteps.length > 0) {
+    html += `<div class="next-steps"><h3>What comes after Day 30</h3><ul>`;
+    for (const step of data.nextSteps) html += `<li>${esc(step)}</li>`;
+    html += `</ul></div>`;
+  }
+
+  // New roadmap button
+  html += `<div style="text-align:center;padding:24px 0;"><button onclick="resetUI()" style="padding:12px 24px;background:#fff;color:#000;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;">Generate Another Roadmap</button></div>`;
+
+  r.innerHTML = html;
+  r.classList.add('active');
+}
+
+function resetUI() {
+  $('heroSection').style.display = 'block';
+  $('resultsSection').classList.remove('active');
+  $('resultsSection').innerHTML = '';
+  $('skillInput').value = '';
+  $('skillInput').focus();
+}
+
+// Enter to submit
+$('skillInput').addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+</script>
+</body>
+</html>
